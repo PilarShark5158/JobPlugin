@@ -1,0 +1,41 @@
+name: Build WorldFarmJobs
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Compiler
+        run: mvn -B clean package
+
+      - name: Envoyer le jar (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorldFarmJobs
+          path: target/WorldFarmJobs-*.jar
+          if-no-files-found: error
+
+      - name: Publier une release (sur tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/WorldFarmJobs-*.jar
