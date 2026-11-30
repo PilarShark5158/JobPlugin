@@ -1,0 +1,30 @@
+name: WorldFarmJobs
+version: '${project.version}'
+main: fr.worldfarm.jobs.JobsPlugin
+api-version: '26.2'
+depend: [Vault]
+softdepend: [MoneyEconomy]
+description: Métiers configurables et cumulables (Mineur, Chasseur, Pêcheur, Bûcheron, Fermier)
+
+commands:
+  job:
+    description: Ouvre le menu des métiers
+    usage: /job [join|leave|list] [métier]
+    aliases: [jobs, metier, metiers]
+    permission: worldfarm.jobs.use
+  jobadmin:
+    description: Administration des métiers
+    usage: /jobadmin
+    aliases: [jobsadmin, metieradmin]
+    permission: worldfarm.jobs.admin
+
+permissions:
+  worldfarm.jobs.use:
+    description: Utiliser /job
+    default: true
+  worldfarm.jobs.admin:
+    description: Utiliser /jobadmin
+    default: op
+  worldfarm.jobs.max.*:
+    description: Voir README - worldfarm.jobs.max.<N> donne N métiers max
+    default: false

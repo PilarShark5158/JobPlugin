@@ -1,0 +1,31 @@
+# ===== WorldFarmJobs =====
+prefix: "&8[&bMétiers&8] &7"
+
+# Nombre de métiers sélectionnables par défaut.
+# Permission worldfarm.jobs.max.<N> pour en donner davantage (ex : worldfarm.jobs.max.3).
+max-jobs: 2
+
+# Plafond du boost cumulé (en %) toutes sources de métiers confondues.
+max-total-boost: 500
+
+# Barre d'action à chaque gain d'XP de métier
+actionbar: true
+
+# Si aucun plugin de niveau n'a enregistré de "level provider" (voir README),
+# les prérequis de niveau sont ignorés (true) ou considérés comme non remplis (false).
+ignore-level-requirement-if-no-provider: true
+
+anti-abuse:
+  ignore-creative: true
+  # Pas d'XP de métier sur un bloc posé par un joueur (hors cultures mûres)
+  placed-blocks: true
+  # Pas d'XP de métier sur les mobs de spawner
+  ignore-spawner-mobs: true
+
+# Commandes console utilisées pour les gemmes (économie MoneyEconomy)
+commands:
+  gem-add: "gem add {player} {amount}"
+  gem-remove: "gem remove {player} {amount}"
+
+# Sauvegarde auto des données joueurs (minutes)
+autosave-minutes: 5

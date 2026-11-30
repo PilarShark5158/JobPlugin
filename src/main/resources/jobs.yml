@@ -1,0 +1,593 @@
+# ===== WorldFarmJobs - définition des métiers =====
+# Modifiable à la main (puis /jobadmin reload) ou depuis /jobadmin.
+# NB : si tu modifies via /jobadmin, le fichier est réécrit (les commentaires sont perdus).
+#
+# xp-sources : XP DE MÉTIER gagnée par action. Clés : nom exact (DIAMOND_ORE), joker (*_LOG, RAW_*) ou 'default'.
+# boost-scope.xp-blocks / xp-entities / xp-fishing : sur quelles sources de ton système de NIVEAU le boost d'XP s'applique.
+# boost-scope.sell-items : quels objets du /sell reçoivent le boost de vente.
+#     Jetons spéciaux : ALL, ALL_BLOCKS (tout objet qui est un bloc), ALL_ITEMS, jokers (*_INGOT).
+# tiers : rangs (I, II, III...). Le rang 1 est donné à l'inscription. Pour passer au rang suivant :
+#     xp-required (XP de métier), cost-money, cost-gems, required-level (niveau joueur), permission, items.
+#     boost-xp / boost-sell = boost TOTAL (en %) quand on est à ce rang (pas additionné aux rangs précédents).
+#     reward-money / reward-gems / reward-commands ({player}) = récompenses données en atteignant le rang.
+jobs:
+  mineur:
+    name: '&bMineur'
+    icon: DIAMOND_PICKAXE
+    enabled: true
+    description:
+    - '&7Chaque bloc cassé te fait progresser.'
+    - '&7Boost d''XP et de vente sur les blocs.'
+    xp-sources:
+      blocks:
+        default: 1
+        COAL_ORE: 3
+        DEEPSLATE_COAL_ORE: 3
+        COPPER_ORE: 3
+        DEEPSLATE_COPPER_ORE: 3
+        IRON_ORE: 4
+        DEEPSLATE_IRON_ORE: 4
+        GOLD_ORE: 5
+        DEEPSLATE_GOLD_ORE: 5
+        NETHER_GOLD_ORE: 4
+        REDSTONE_ORE: 4
+        DEEPSLATE_REDSTONE_ORE: 4
+        LAPIS_ORE: 5
+        DEEPSLATE_LAPIS_ORE: 5
+        DIAMOND_ORE: 10
+        DEEPSLATE_DIAMOND_ORE: 10
+        EMERALD_ORE: 12
+        DEEPSLATE_EMERALD_ORE: 12
+        NETHER_QUARTZ_ORE: 4
+        ANCIENT_DEBRIS: 25
+      entities: {}
+      fishing: {}
+    boost-scope:
+      xp-blocks:
+      - ALL
+      xp-entities: []
+      xp-fishing: false
+      sell-items:
+      - ALL_BLOCKS
+      - COAL
+      - CHARCOAL
+      - DIAMOND
+      - EMERALD
+      - LAPIS_LAZULI
+      - REDSTONE
+      - QUARTZ
+      - AMETHYST_SHARD
+      - NETHERITE_SCRAP
+      - RAW_*
+      - '*_INGOT'
+    tiers:
+      1:
+        name: Mineur I
+        xp-required: 0
+        cost-money: 0
+        cost-gems: 0
+        required-level: 0
+        permission: ''
+        items: {}
+        boost-xp: 5
+        boost-sell: 5
+        reward-money: 0
+        reward-gems: 0
+        reward-commands: []
+      2:
+        name: Mineur II
+        xp-required: 1000
+        cost-money: 5000
+        cost-gems: 0
+        required-level: 5
+        permission: ''
+        items: {}
+        boost-xp: 10
+        boost-sell: 10
+        reward-money: 2500
+        reward-gems: 0
+        reward-commands: []
+      3:
+        name: Mineur III
+        xp-required: 5000
+        cost-money: 25000
+        cost-gems: 0
+        required-level: 15
+        permission: ''
+        items: {}
+        boost-xp: 15
+        boost-sell: 15
+        reward-money: 10000
+        reward-gems: 5
+        reward-commands: []
+      4:
+        name: Mineur IV
+        xp-required: 15000
+        cost-money: 100000
+        cost-gems: 5
+        required-level: 30
+        permission: ''
+        items: {}
+        boost-xp: 22
+        boost-sell: 22
+        reward-money: 40000
+        reward-gems: 10
+        reward-commands: []
+      5:
+        name: Mineur V
+        xp-required: 40000
+        cost-money: 500000
+        cost-gems: 15
+        required-level: 50
+        permission: ''
+        items: {}
+        boost-xp: 30
+        boost-sell: 30
+        reward-money: 150000
+        reward-gems: 25
+        reward-commands: []
+  chasseur:
+    name: '&cChasseur'
+    icon: IRON_SWORD
+    enabled: true
+    description:
+    - '&7Chaque monstre ou animal tué'
+    - '&7te fait progresser.'
+    xp-sources:
+      blocks: {}
+      entities:
+        default: 2
+        ZOMBIE: 3
+        SKELETON: 3
+        CREEPER: 4
+        SPIDER: 3
+        ENDERMAN: 6
+        BLAZE: 6
+        WITCH: 8
+        WITHER_SKELETON: 10
+        GHAST: 10
+        ELDER_GUARDIAN: 50
+        WARDEN: 150
+        WITHER: 200
+        ENDER_DRAGON: 300
+      fishing: {}
+    boost-scope:
+      xp-blocks: []
+      xp-entities:
+      - ALL
+      xp-fishing: false
+      sell-items:
+      - ROTTEN_FLESH
+      - BONE
+      - ARROW
+      - STRING
+      - SPIDER_EYE
+      - GUNPOWDER
+      - ENDER_PEARL
+      - BLAZE_ROD
+      - GHAST_TEAR
+      - SLIME_BALL
+      - PHANTOM_MEMBRANE
+      - LEATHER
+      - BEEF
+      - COOKED_BEEF
+      - PORKCHOP
+      - COOKED_PORKCHOP
+      - MUTTON
+      - COOKED_MUTTON
+      - CHICKEN
+      - COOKED_CHICKEN
+      - RABBIT
+      - FEATHER
+      - WITHER_SKELETON_SKULL
+      - NETHER_STAR
+    tiers:
+      1:
+        name: Chasseur I
+        xp-required: 0
+        cost-money: 0
+        cost-gems: 0
+        required-level: 0
+        permission: ''
+        items: {}
+        boost-xp: 5
+        boost-sell: 5
+        reward-money: 0
+        reward-gems: 0
+        reward-commands: []
+      2:
+        name: Chasseur II
+        xp-required: 1000
+        cost-money: 5000
+        cost-gems: 0
+        required-level: 5
+        permission: ''
+        items: {}
+        boost-xp: 10
+        boost-sell: 10
+        reward-money: 2500
+        reward-gems: 0
+        reward-commands: []
+      3:
+        name: Chasseur III
+        xp-required: 5000
+        cost-money: 25000
+        cost-gems: 0
+        required-level: 15
+        permission: ''
+        items: {}
+        boost-xp: 15
+        boost-sell: 15
+        reward-money: 10000
+        reward-gems: 5
+        reward-commands: []
+      4:
+        name: Chasseur IV
+        xp-required: 15000
+        cost-money: 100000
+        cost-gems: 5
+        required-level: 30
+        permission: ''
+        items: {}
+        boost-xp: 22
+        boost-sell: 22
+        reward-money: 40000
+        reward-gems: 10
+        reward-commands: []
+      5:
+        name: Chasseur V
+        xp-required: 40000
+        cost-money: 500000
+        cost-gems: 15
+        required-level: 50
+        permission: ''
+        items: {}
+        boost-xp: 30
+        boost-sell: 30
+        reward-money: 150000
+        reward-gems: 25
+        reward-commands: []
+  pecheur:
+    name: '&9Pêcheur'
+    icon: FISHING_ROD
+    enabled: true
+    description:
+    - '&7Chaque prise te fait progresser.'
+    xp-sources:
+      blocks: {}
+      entities: {}
+      fishing:
+        default: 4
+        COD: 4
+        SALMON: 5
+        TROPICAL_FISH: 10
+        PUFFERFISH: 8
+        NAME_TAG: 15
+        SADDLE: 15
+        NAUTILUS_SHELL: 15
+        ENCHANTED_BOOK: 20
+        BOW: 10
+        FISHING_ROD: 10
+    boost-scope:
+      xp-blocks: []
+      xp-entities: []
+      xp-fishing: true
+      sell-items:
+      - COD
+      - SALMON
+      - TROPICAL_FISH
+      - PUFFERFISH
+      - COOKED_COD
+      - COOKED_SALMON
+      - INK_SAC
+      - GLOW_INK_SAC
+      - LILY_PAD
+      - BONE
+      - STICK
+      - STRING
+      - NAUTILUS_SHELL
+      - SADDLE
+      - NAME_TAG
+    tiers:
+      1:
+        name: Pêcheur I
+        xp-required: 0
+        cost-money: 0
+        cost-gems: 0
+        required-level: 0
+        permission: ''
+        items: {}
+        boost-xp: 5
+        boost-sell: 5
+        reward-money: 0
+        reward-gems: 0
+        reward-commands: []
+      2:
+        name: Pêcheur II
+        xp-required: 1000
+        cost-money: 5000
+        cost-gems: 0
+        required-level: 5
+        permission: ''
+        items: {}
+        boost-xp: 10
+        boost-sell: 10
+        reward-money: 2500
+        reward-gems: 0
+        reward-commands: []
+      3:
+        name: Pêcheur III
+        xp-required: 5000
+        cost-money: 25000
+        cost-gems: 0
+        required-level: 15
+        permission: ''
+        items: {}
+        boost-xp: 15
+        boost-sell: 15
+        reward-money: 10000
+        reward-gems: 5
+        reward-commands: []
+      4:
+        name: Pêcheur IV
+        xp-required: 15000
+        cost-money: 100000
+        cost-gems: 5
+        required-level: 30
+        permission: ''
+        items: {}
+        boost-xp: 22
+        boost-sell: 22
+        reward-money: 40000
+        reward-gems: 10
+        reward-commands: []
+      5:
+        name: Pêcheur V
+        xp-required: 40000
+        cost-money: 500000
+        cost-gems: 15
+        required-level: 50
+        permission: ''
+        items: {}
+        boost-xp: 30
+        boost-sell: 30
+        reward-money: 150000
+        reward-gems: 25
+        reward-commands: []
+  bucheron:
+    name: '&6Bûcheron'
+    icon: IRON_AXE
+    enabled: true
+    description:
+    - '&7Chaque tronc coupé te fait progresser.'
+    xp-sources:
+      blocks:
+        '*_LOG': 2
+        '*_WOOD': 2
+        '*_STEM': 2
+        '*_HYPHAE': 2
+        BAMBOO_BLOCK: 1
+        '*_LEAVES': 0.2
+        MUSHROOM_STEM: 1
+      entities: {}
+      fishing: {}
+    boost-scope:
+      xp-blocks:
+      - '*_LOG'
+      - '*_WOOD'
+      - '*_STEM'
+      - '*_HYPHAE'
+      - '*_LEAVES'
+      xp-entities: []
+      xp-fishing: false
+      sell-items:
+      - '*_LOG'
+      - '*_WOOD'
+      - '*_PLANKS'
+      - '*_STEM'
+      - '*_HYPHAE'
+      - STICK
+      - APPLE
+      - '*_SAPLING'
+      - CHARCOAL
+    tiers:
+      1:
+        name: Bûcheron I
+        xp-required: 0
+        cost-money: 0
+        cost-gems: 0
+        required-level: 0
+        permission: ''
+        items: {}
+        boost-xp: 5
+        boost-sell: 5
+        reward-money: 0
+        reward-gems: 0
+        reward-commands: []
+      2:
+        name: Bûcheron II
+        xp-required: 1000
+        cost-money: 5000
+        cost-gems: 0
+        required-level: 5
+        permission: ''
+        items: {}
+        boost-xp: 10
+        boost-sell: 10
+        reward-money: 2500
+        reward-gems: 0
+        reward-commands: []
+      3:
+        name: Bûcheron III
+        xp-required: 5000
+        cost-money: 25000
+        cost-gems: 0
+        required-level: 15
+        permission: ''
+        items: {}
+        boost-xp: 15
+        boost-sell: 15
+        reward-money: 10000
+        reward-gems: 5
+        reward-commands: []
+      4:
+        name: Bûcheron IV
+        xp-required: 15000
+        cost-money: 100000
+        cost-gems: 5
+        required-level: 30
+        permission: ''
+        items: {}
+        boost-xp: 22
+        boost-sell: 22
+        reward-money: 40000
+        reward-gems: 10
+        reward-commands: []
+      5:
+        name: Bûcheron V
+        xp-required: 40000
+        cost-money: 500000
+        cost-gems: 15
+        required-level: 50
+        permission: ''
+        items: {}
+        boost-xp: 30
+        boost-sell: 30
+        reward-money: 150000
+        reward-gems: 25
+        reward-commands: []
+  fermier:
+    name: '&aFermier'
+    icon: IRON_HOE
+    enabled: true
+    description:
+    - '&7Chaque culture mûre récoltée'
+    - '&7te fait progresser.'
+    xp-sources:
+      blocks:
+        WHEAT: 2
+        CARROTS: 2
+        POTATOES: 2
+        BEETROOTS: 2
+        NETHER_WART: 3
+        COCOA: 3
+        SWEET_BERRY_BUSH: 2
+        PUMPKIN: 2
+        MELON: 2
+        SUGAR_CANE: 1
+        CACTUS: 1
+        BAMBOO: 0.5
+        KELP: 0.5
+        TORCHFLOWER_CROP: 5
+        PITCHER_CROP: 5
+      entities: {}
+      fishing: {}
+    boost-scope:
+      xp-blocks:
+      - WHEAT
+      - CARROTS
+      - POTATOES
+      - BEETROOTS
+      - NETHER_WART
+      - COCOA
+      - SWEET_BERRY_BUSH
+      - PUMPKIN
+      - MELON
+      - SUGAR_CANE
+      - CACTUS
+      - BAMBOO
+      - KELP
+      xp-entities: []
+      xp-fishing: false
+      sell-items:
+      - WHEAT
+      - WHEAT_SEEDS
+      - CARROT
+      - POTATO
+      - BAKED_POTATO
+      - POISONOUS_POTATO
+      - BEETROOT
+      - BEETROOT_SEEDS
+      - NETHER_WART
+      - COCOA_BEANS
+      - SWEET_BERRIES
+      - GLOW_BERRIES
+      - PUMPKIN
+      - MELON_SLICE
+      - MELON
+      - SUGAR_CANE
+      - SUGAR
+      - CACTUS
+      - BAMBOO
+      - KELP
+      - DRIED_KELP
+      - BREAD
+      - HAY_BLOCK
+      - PUMPKIN_SEEDS
+      - MELON_SEEDS
+    tiers:
+      1:
+        name: Fermier I
+        xp-required: 0
+        cost-money: 0
+        cost-gems: 0
+        required-level: 0
+        permission: ''
+        items: {}
+        boost-xp: 5
+        boost-sell: 5
+        reward-money: 0
+        reward-gems: 0
+        reward-commands: []
+      2:
+        name: Fermier II
+        xp-required: 1000
+        cost-money: 5000
+        cost-gems: 0
+        required-level: 5
+        permission: ''
+        items: {}
+        boost-xp: 10
+        boost-sell: 10
+        reward-money: 2500
+        reward-gems: 0
+        reward-commands: []
+      3:
+        name: Fermier III
+        xp-required: 5000
+        cost-money: 25000
+        cost-gems: 0
+        required-level: 15
+        permission: ''
+        items: {}
+        boost-xp: 15
+        boost-sell: 15
+        reward-money: 10000
+        reward-gems: 5
+        reward-commands: []
+      4:
+        name: Fermier IV
+        xp-required: 15000
+        cost-money: 100000
+        cost-gems: 5
+        required-level: 30
+        permission: ''
+        items: {}
+        boost-xp: 22
+        boost-sell: 22
+        reward-money: 40000
+        reward-gems: 10
+        reward-commands: []
+      5:
+        name: Fermier V
+        xp-required: 40000
+        cost-money: 500000
+        cost-gems: 15
+        required-level: 50
+        permission: ''
+        items: {}
+        boost-xp: 30
+        boost-sell: 30
+        reward-money: 150000
+        reward-gems: 25
+        reward-commands: []
